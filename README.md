@@ -1,6 +1,40 @@
 # Angular host + React app POC
 
-A React app (Vite + React Router) running inside an Angular shell.
+## Objective
+
+Can an independently built React app run inside an Angular shell and feel like one seamless app?
+This POC answers that feasibility question with a small working example.
+
+## What the POC demonstrates
+
+- Two apps, each with its own routes: Angular (`/home`, `/about`) and React (`/dashboard`, `/profile`, `/settings`).
+- The React app lives under `/react/**` in the Angular router.
+- Deep links and page refresh work (e.g. `/react/profile`).
+- Browser back/forward works across Angular and React pages.
+- Angular navigation and React navigation stay in sync.
+- The React app also runs standalone with `npm run dev`.
+
+## Why this approach
+
+React is built as a standalone ES bundle with a `mount`/`unmount` contract and loaded by Angular at runtime.
+No framework runtime is shared, and the React app stays buildable and deployable on its own.
+Other options (iframe, Module Federation, Web Components) were not used here and were not evaluated in depth.
+
+```
+Angular shell (router: /home, /about, /react/**)
+  -> ReactHostComponent   (dynamic import, calls mount / unmount)
+       -> React bundle    (react-app.js, BrowserRouter basename="/react")
+```
+
+## Out of scope
+
+- Shared auth or state between the apps.
+- A shared design system.
+- Hot reload across apps.
+- Production hosting under a sub-path (the bundle URL is root-absolute).
+- Tests.
+
+## Structure
 
 - `angular-host/` – Angular 21 (standalone components). Routes: `/home`, `/about`, `/react/**`.
 - `react-app/` – Vite + React + TypeScript + react-router-dom. Routes (under basename `/react`): `/dashboard`, `/profile`, `/settings`.
