@@ -1,0 +1,4 @@
+.react-app { font-family: system-ui, sans-serif; border: 2px dashed #61dafb; padding: 1rem; border-radius: 8px; }
+.react-app nav { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+.react-app nav a { text-decoration: none; color: #0b6e99; }
+.react-app nav a.active { font-weight: bold; text-decoration: underline; }

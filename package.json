@@ -1,0 +1,10 @@
+{
+  "name": "angular-react-poc",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix react-app install && npm --prefix angular-host install",
+    "build:react": "./scripts/build-react.sh",
+    "start": "npm run build:react && npm --prefix angular-host start",
+    "build": "npm run build:react && npm --prefix angular-host run build"
+  }
+}

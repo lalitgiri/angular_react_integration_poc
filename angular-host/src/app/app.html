@@ -1,0 +1,9 @@
+<nav class="nav">
+  <strong>Angular host</strong>
+  <a routerLink="/home" routerLinkActive="active">Home</a>
+  <a routerLink="/about" routerLinkActive="active">About</a>
+  <a routerLink="/react/dashboard" [class.active]="isReactActive()">React app</a>
+</nav>
+<main>
+  <router-outlet />
+</main>

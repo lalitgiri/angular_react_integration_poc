@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-lib
+angular-host/public/react-app
+.angular
+.vscode/
+.DS_Store
